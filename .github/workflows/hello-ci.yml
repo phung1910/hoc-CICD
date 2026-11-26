@@ -1,0 +1,13 @@
+name: Hello CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  chao-hoi-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kiểm tra máy ảo
+        run: echo "Xin chào! Hệ thống CI vừa tự động thức dậy!"
