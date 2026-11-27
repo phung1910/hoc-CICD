@@ -1,8 +1,9 @@
-name: Node.js CI Test
+name: Node.js CI Test (PR)
 
 on:
-  push:
+  pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -12,4 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: 'npm'
+      - run: npm ci
       - run: npm test
