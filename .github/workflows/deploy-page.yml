@@ -1,4 +1,4 @@
-name: Deploy Static Site to GitHub Page
+name: Stage 5 - Auto Test & Deploy Web
 
 on:
   push:
@@ -9,6 +9,10 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -18,18 +22,22 @@ jobs:
         with:
           node-version: 20
       - run: npm test
+      - name: Cấu hình GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Đóng gói Artifact cho Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: '.'
 
   deploy:
-    needs: test
+    needs: test # Chìa khóa: CHỈ deploy khi test XANH
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: '.'
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Chờ GitHub đồng bộ Artifact
+        run: sleep 5
+      - name: Triển khai lên GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

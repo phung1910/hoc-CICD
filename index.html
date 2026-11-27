@@ -1,19 +1,47 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
-  <meta charset="UTF-8" />
-  <title>Website CI/CD Đầu Tiên</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #FAF5EC; color: #26201A; display: grid; place-items: center; min-height: 100vh; margin: 0; }
-    .card { background: #FFFDF9; padding: 2.5rem; border-radius: 1.5rem; border: 1px solid #E5D8C5; text-align: center; max-width: 480px; }
-    .tag { display: inline-block; background: #EEF7F3; color: #1D5944; padding: 0.35rem 0.9rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; }
-  </style>
+    <meta charset="UTF-8" />
+    <title>PoC CD Trực Quan</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            background: #FAF5EC;
+            /* <--- ĐỔI MÀU Ở ĐÂY */
+            color: #26201A;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 2.5rem 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .ver {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #26201A;
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+        }
+    </style>
 </head>
+
 <body>
-  <div class="card">
-    <span class="tag">● Deployed Automatically via CD</span>
-    <h1>Xin chào từ Production!</h1>
-    <p>Trang web này vừa được tự động test và triển khai bằng GitHub Actions.</p>
-  </div>
+    <div class="card">
+        <span class="ver">VERSION 1.0 — MÀU KEM</span>
+        <h1>Hệ thống đang chạy ổn định</h1>
+        <p>Được triển khai tự động qua GitHub Actions CD.</p>
+    </div>
 </body>
+
 </html>
